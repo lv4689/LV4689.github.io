@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>氯气氧化还原反应练习</title>
+    <style>
+        /* 全局样式 - 浅蓝色科技风 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.3);
+            padding: 30px;
+        }
+        
+        /* 标题样式 */
+        .title {
+            text-align: center;
+            font-size: 32px;
+            color: #01579b;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 控制区域样式 */
+        .control-panel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(178, 235, 242, 0.5);
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .control-label {
+            font-size: 16px;
+            color: #01579b;
+            font-weight: 600;
+        }
+
+        .control-select {
+            padding: 8px 12px;
+            border: 2px solid #039be5;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #01579b;
+            background: white;
+            min-width: 150px;
+        }
+
+        .control-btn {
+            padding: 8px 20px;
+            background: #03a9f4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #0288d1;
+        }
+        
+        /* 方程式中文描述 */
+        .equation-desc {
+            text-align: center;
+            font-size: 18px;
+            color: #0277bd;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: rgba(178, 235, 242, 0.5);
+            border-radius: 8px;
+        }
+        
+        /* 方程式容器 */
+        .equation-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(224, 247, 250, 0.8);
+            border-radius: 10px;
+            min-height: 220px;
+        }
+        
+        /* 化学式样式 */
+        .chemical-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        /* 化合价选择框 */
+        .valence-select {
+            padding: 5px;
+            border: 1px solid #039be5;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #01579b;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .chemical-formula {
+            font-size: 20px;
+            padding: 10px 15px;
+            border: 2px solid #039be5;
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .chemical-formula:hover {
+            background: #e1f5fe;
+            border-color: #01579b;
+        }
+        
+        .chemical-formula.selected {
+            background: #b3e5fc;
+            border-color: #004d40;
+        }
+        
+        /* 氧化还原类型选择框 */
+        .type-select {
+            padding: 5px;
+            border: 1px solid #039be5;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #01579b;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        /* 新增：强弱比较选择框（仅>/_<） */
+        .compare-select {
+            padding: 5px;
+            border: 1px solid #039be5;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #01579b;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        /* 运算符样式 */
+        .operator {
+            font-size: 20px;
+            color: #01579b;
+            font-weight: bold;
+            align-self: center;
+        }
+        
+        /* 验证按钮 */
+        .verify-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            font-size: 18px;
+            background: #03a9f4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 188, 212, 0.2);
+        }
+        
+        .verify-btn:hover {
+            background: #0288d1;
+            transform: translateY(-2px);
+        }
+        
+        /* 口诀样式 */
+        .mnemonic {
+            text-align: center;
+            font-size: 20px;
+            color: #006064;
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(128, 216, 230, 0.4);
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        /* 结果提示 */
+        .result-tip {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+            height: 30px;
+        }
+        
+        .correct {
+            color: #2e7d32;
+        }
+        
+        .error {
+            color: #c62828;
+        }
+        
+        /* 题目进度 */
+        .progress {
+            text-align: center;
+            font-size: 16px;
+            color: #0277bd;
+            margin-bottom: 15px;
+        }
+
+        /* 提示信息 */
+        .tip-text {
+            text-align: center;
+            font-size: 14px;
+            color: #01579b;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="title">氧化还原反应</div>
+
+        <!-- 题目数量+难度控制区域 -->
+        <div class="control-panel">
+            <label class="control-label">难度选择：</label>
+            <select class="control-select" id="difficulty-select">
+                <option value="basic">基础（氯气与单质/简单化合物）</option>
+                <option value="advanced">进阶（歧化反应/制备反应）</option>
+                <option value="comprehensive">综合（全部题目）</option>
+            </select>
+
+            <label class="control-label">题目数量：</label>
+            <select class="control-select" id="count-select">
+                <option value="5">5题</option>
+                <option value="10">10题</option>
+                <option value="all">全部题目</option>
+                <option value="custom">自定义（输入框）</option>
+            </select>
+
+            <!-- 自定义题数输入框 -->
+            <input type="number" class="control-select" id="custom-count" placeholder="输入题数" style="display: none; width: 100px;">
+
+            <button class="control-btn" id="confirm-btn">确认设置</button>
+        </div>
+
+        <div class="tip-text" id="tip-text">请先选择难度和题目数量，点击【确认设置】开始练习</div>
+        <div class="progress" id="progress">第 0 / 0 题</div>
+        <div class="equation-desc" id="equation-desc">未开始练习</div>
+        <div class="equation-container" id="equation-container"></div>
+        <div class="result-tip" id="result"></div>
+        <button class="verify-btn" id="verify-btn" disabled>验证答案</button>
+        <div class="mnemonic">失升氧化还原剂，得降还原氧化剂</div>
+    </div>
+
+    <script>
+        // 所有题目数据（与你提供的标注完全一致，分难度标签）
+        const allQuestions = [
+            // 一、氯气的制备（进阶难度）
+            {
+                desc: "氯气的制备 - 浓盐酸与二氧化锰加热",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "MnO₂", type: "氧化剂", valence: "+4(Mn)" },
+                    { operator: "+" },
+                    { formula: "4HCl(浓)", type: "还原剂", valence: "-1(Cl)" },
+                    { operator: "△" },
+                    { formula: "MnCl₂", type: "还原产物", valence: "+2(Mn)" },
+                    { operator: "+" },
+                    { formula: "Cl₂↑", type: "氧化产物", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "2H₂O", type: "", valence: "+1(H)/-2(O)" }
+                ]
+            },
+            {
+                desc: "氯气的制备 - 浓盐酸与高锰酸钾常温",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "2KMnO₄", type: "氧化剂", valence: "+7(Mn)" },
+                    { operator: "+" },
+                    { formula: "16HCl(浓)", type: "还原剂", valence: "-1(Cl)" },
+                    { operator: "=" },
+                    { formula: "2KCl", type: "", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "2MnCl₂", type: "还原产物", valence: "+2(Mn)" },
+                    { operator: "+" },
+                    { formula: "5Cl₂↑", type: "氧化产物", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "8H₂O", type: "", valence: "+1(H)/-2(O)" }
+                ]
+            },
+            // 二、氯气与单质的反应（基础难度）
+            {
+                desc: "氯气与钠点燃反应",
+                difficulty: "basic",
+                equationParts: [
+                    { formula: "2Na", type: "还原剂", valence: "0(Na)" },
+                    { operator: "+" },
+                    { formula: "Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "点燃" },
+                    { formula: "2NaCl", type: "氧化产物/还原产物", valence: "+1(Na)/-1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与铁点燃反应",
+                difficulty: "basic",
+                equationParts: [
+                    { formula: "2Fe", type: "还原剂", valence: "0(Fe)" },
+                    { operator: "+" },
+                    { formula: "3Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "点燃" },
+                    { formula: "2FeCl₃", type: "氧化产物/还原产物", valence: "+3(Fe)/-1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与铜点燃反应",
+                difficulty: "basic",
+                equationParts: [
+                    { formula: "Cu", type: "还原剂", valence: "0(Cu)" },
+                    { operator: "+" },
+                    { formula: "Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "点燃" },
+                    { formula: "CuCl₂", type: "氧化产物/还原产物", valence: "+2(Cu)/-1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与氢气点燃/光照反应",
+                difficulty: "basic",
+                equationParts: [
+                    { formula: "H₂", type: "还原剂", valence: "0(H)" },
+                    { operator: "+" },
+                    { formula: "Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "点燃/光照" },
+                    { formula: "2HCl", type: "氧化产物/还原产物", valence: "+1(H)/-1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与磷点燃生成三氯化磷",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "2P", type: "还原剂", valence: "0(P)" },
+                    { operator: "+" },
+                    { formula: "3Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "点燃" },
+                    { formula: "2PCl₃", type: "氧化产物/还原产物", valence: "+3(P)/-1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与磷点燃生成五氯化磷",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "2P", type: "还原剂", valence: "0(P)" },
+                    { operator: "+" },
+                    { formula: "5Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "点燃" },
+                    { formula: "2PCl₅", type: "氧化产物/还原产物", valence: "+5(P)/-1(Cl)" }
+                ]
+            },
+            // 三、氯气与化合物的反应（基础+进阶）
+            {
+                desc: "氯气与水的可逆反应",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "Cl₂", type: "氧化剂/还原剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "H₂O", type: "", valence: "+1(H)/-2(O)" },
+                    { operator: "⇌" },
+                    { formula: "HCl", type: "还原产物", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "HClO", type: "氧化产物", valence: "+1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与氢氧化钠反应",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "Cl₂", type: "氧化剂/还原剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "2NaOH", type: "", valence: "+1(Na)/-2(O)/+1(H)" },
+                    { operator: "=" },
+                    { formula: "NaCl", type: "还原产物", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "NaClO", type: "氧化产物", valence: "+1(Cl)" },
+                    { operator: "+" },
+                    { formula: "H₂O", type: "", valence: "+1(H)/-2(O)" }
+                ]
+            },
+            {
+                desc: "氯气与氢氧化钙反应",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "2Cl₂", type: "氧化剂/还原剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "2Ca(OH)₂", type: "", valence: "+2(Ca)/-2(O)/+1(H)" },
+                    { operator: "=" },
+                    { formula: "CaCl₂", type: "还原产物", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "Ca(ClO)₂", type: "氧化产物", valence: "+1(Cl)" },
+                    { operator: "+" },
+                    { formula: "2H₂O", type: "", valence: "+1(H)/-2(O)" }
+                ]
+            },
+            {
+                desc: "氯气与热的浓氢氧化钠反应",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "3Cl₂", type: "氧化剂/还原剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "6NaOH(浓)", type: "", valence: "+1(Na)/-2(O)/+1(H)" },
+                    { operator: "△" },
+                    { formula: "5NaCl", type: "还原产物", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "NaClO₃", type: "氧化产物", valence: "+5(Cl)" },
+                    { operator: "+" },
+                    { formula: "3H₂O", type: "", valence: "+1(H)/-2(O)" }
+                ]
+            },
+            {
+                desc: "氯气与氯化亚铁反应",
+                difficulty: "basic",
+                equationParts: [
+                    { formula: "Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "2FeCl₂", type: "还原剂", valence: "+2(Fe)" },
+                    { operator: "=" },
+                    { formula: "2FeCl₃", type: "氧化产物/还原产物", valence: "+3(Fe)/-1(Cl)" }
+                ]
+            },
+            {
+                desc: "氯气与碘化钾反应",
+                difficulty: "basic",
+                equationParts: [
+                    { formula: "Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "2KI", type: "还原剂", valence: "-1(I)" },
+                    { operator: "=" },
+                    { formula: "2KCl", type: "还原产物", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "I₂", type: "氧化产物", valence: "0(I)" }
+                ]
+            },
+            {
+                desc: "氯气与亚硫酸钠溶液反应",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "Cl₂", type: "氧化剂", valence: "0(Cl)" },
+                    { operator: "+" },
+                    { formula: "Na₂SO₃", type: "还原剂", valence: "+4(S)" },
+                    { operator: "+" },
+                    { formula: "H₂O", type: "", valence: "+1(H)/-2(O)" },
+                    { operator: "=" },
+                    { formula: "Na₂SO₄", type: "氧化产物", valence: "+6(S)" },
+                    { operator: "+" },
+                    { formula: "2HCl", type: "还原产物", valence: "-1(Cl)" }
+                ]
+            },
+            // 四、含氯化合物的转化（进阶难度）
+            {
+                desc: "次氯酸光照分解",
+                difficulty: "advanced",
+                equationParts: [
+                    { formula: "2HClO", type: "氧化剂/还原剂", valence: "+1(Cl)/-2(O)" },
+                    { operator: "光照" },
+                    { formula: "2HCl", type: "还原产物", valence: "-1(Cl)" },
+                    { operator: "+" },
+                    { formula: "O₂↑", type: "氧化产物", valence: "0(O)" }
+                ]
+            }
+        ];
+
+        // 全局变量
+        let currentQuestions = []; // 筛选后的题目列表
+        let currentQuestionIndex = 0; // 当前题目索引
+        let totalQuestionCount = 0; // 筛选后的总题数
+
+        // 化合价选项（+7到-4）
+        const valenceOptions = [
+            "+7", "+6", "+5", "+4", "+3", "+2", "+1", "0",
+            "-1", "-2", "-3", "-4"
+        ];
+
+        // 元素选择器
+        const difficultySelectEl = document.getElementById('difficulty-select');
+        const countSelectEl = document.getElementById('count-select');
+        const customCountEl = document.getElementById('custom-count');
+        const confirmBtnEl = document.getElementById('confirm-btn');
+        const tipTextEl = document.getElementById('tip-text');
+        const progressEl = document.getElementById('progress');
+        const descEl = document.getElementById('equation-desc');
+        const equationContainerEl = document.getElementById('equation-container');
+        const resultEl = document.getElementById('result');
+        const verifyBtnEl = document.getElementById('verify-btn');
+
+        // 显示/隐藏自定义题数输入框
+        countSelectEl.addEventListener('change', () => {
+            if (countSelectEl.value === 'custom') {
+                customCountEl.style.display = 'inline-block';
+            } else {
+                customCountEl.style.display = 'none';
+            }
+        });
+
+        // 筛选题目（按难度+数量）
+        function filterQuestions() {
+            // 1. 按难度筛选
+            let filteredByDifficulty = [];
+            const selectedDifficulty = difficultySelectEl.value;
+            
+            if (selectedDifficulty === 'basic') {
+                filteredByDifficulty = allQuestions.filter(q => q.difficulty === 'basic');
+            } else if (selectedDifficulty === 'advanced') {
+                filteredByDifficulty = allQuestions.filter(q => q.difficulty === 'advanced');
+            } else if (selectedDifficulty === 'comprehensive') {
+                filteredByDifficulty = [...allQuestions];
+            }
+
+            // 2. 按数量筛选
+            const selectedCount = countSelectEl.value;
+            let finalQuestions = [];
+
+            if (selectedCount === 'all') {
+                finalQuestions = filteredByDifficulty;
+            } else if (selectedCount === 'custom') {
+                const customNum = parseInt(customCountEl.value);
+                if (isNaN(customNum) || customNum < 1) {
+                    tipTextEl.textContent = '❌ 自定义题数必须是≥1的数字！';
+                    tipTextEl.style.color = '#c62828';
+                    return null;
+                }
+                const actualCount = Math.min(customNum, filteredByDifficulty.length);
+                finalQuestions = filteredByDifficulty.slice(0, actualCount);
+            } else {
+                const num = parseInt(selectedCount);
+                const actualCount = Math.min(num, filteredByDifficulty.length);
+                finalQuestions = filteredByDifficulty.slice(0, actualCount);
+            }
+
+            if (finalQuestions.length === 0) {
+                tipTextEl.textContent = '❌ 没有符合条件的题目，请重新选择！';
+                tipTextEl.style.color = '#c62828';
+                return null;
+            }
+
+            // 提示信息更新
+            tipTextEl.textContent = `✅ 已筛选：${selectedDifficulty === 'basic' ? '基础' : selectedDifficulty === 'advanced' ? '进阶' : '综合'}难度，共${finalQuestions.length}题`;
+            tipTextEl.style.color = '#2e7d32';
+            
+            return finalQuestions;
+        }
+
+        // 确认设置按钮点击事件
+        confirmBtnEl.addEventListener('click', () => {
+            const filtered = filterQuestions();
+            if (!filtered) return;
+            currentQuestions = filtered;
+            totalQuestionCount = filtered.length;
+            currentQuestionIndex = 0;
+            verifyBtnEl.disabled = false;
+            initQuestion(currentQuestionIndex);
+        });
+
+        // 初始化题目（核心修改：替换强弱判断为单个>/_<选择框）
+        function initQuestion(index) {
+            resultEl.textContent = "";
+            resultEl.className = "result-tip";
+            progressEl.textContent = `第 ${index + 1} / ${totalQuestionCount} 题`;
+            const question = currentQuestions[index];
+            descEl.textContent = question.desc;
+            equationContainerEl.innerHTML = "";
+            
+            question.equationParts.forEach(part => {
+                if (part.operator) {
+                    const operatorEl = document.createElement('div');
+                    operatorEl.className = 'operator';
+                    operatorEl.textContent = part.operator;
+                    equationContainerEl.appendChild(operatorEl);
+                } else {
+                    const chemicalItemEl = document.createElement('div');
+                    chemicalItemEl.className = 'chemical-item';
+                    
+                    // 1. 化合价选择框
+                    const valenceEl = document.createElement('select');
+                    valenceEl.className = 'valence-select';
+                    let valenceHtml = '<option value="">化合价</option>';
+                    valenceOptions.forEach(val => {
+                        valenceHtml += `<option value="${val}">${val}</option>`;
+                    });
+                    valenceEl.innerHTML = valenceHtml;
+                    valenceEl.dataset.correctValence = part.valence;
+                    
+                    // 2. 化学式按钮
+                    const formulaEl = document.createElement('div');
+                    formulaEl.className = 'chemical-formula';
+                    formulaEl.textContent = part.formula;
+                    formulaEl.dataset.formula = part.formula;
+                    formulaEl.dataset.correctType = part.type;
+                    formulaEl.addEventListener('click', () => {
+                        formulaEl.classList.toggle('selected');
+                    });
+                    
+                    // 3. 氧化还原类型选择框
+                    const typeEl = document.createElement('select');
+                    typeEl.className = 'type-select';
+                    typeEl.innerHTML = `
+                        <option value="">请选择</option>
+                        <option value="氧化剂">氧化剂</option>
+                        <option value="还原剂">还原剂</option>
+                        <option value="氧化产物">氧化产物</option>
+                        <option value="还原产物">还原产物</option>
+                    `;
+                    
+                    // 4. 新增：强弱比较选择框（仅>/_<）
+                    const compareEl = document.createElement('select');
+                    compareEl.className = 'compare-select';
+                    compareEl.innerHTML = `
+                        <option value="">请选择</option>
+                        <option value=">">&gt;</option>
+                        <option value="<">&lt;</option>
+                    `;
+                    
+                    // 组装：化合价→化学式→类型→强弱比较（>/_<）
+                    chemicalItemEl.appendChild(valenceEl);
+                    chemicalItemEl.appendChild(formulaEl);
+                    chemicalItemEl.appendChild(typeEl);
+                    chemicalItemEl.appendChild(compareEl);
+                    
+                    equationContainerEl.appendChild(chemicalItemEl);
+                }
+            });
+        }
+
+        // 验证答案（逻辑不变，保留强弱规则提示）
+        function verifyAnswer() {
+            const question = currentQuestions[currentQuestionIndex];
+            const formulaElements = document.querySelectorAll('.chemical-formula');
+            const typeElements = document.querySelectorAll('.type-select');
+            let isCorrect = true;
+
+            // 验证氧化还原类型选择
+            formulaElements.forEach((formulaEl, index) => {
+                const correctType = formulaEl.dataset.correctType;
+                const selectedType = typeElements[index].value;
+                
+                if (correctType) {
+                    if (correctType.includes('/')) {
+                        const types = correctType.split('/');
+                        if (!types.includes(selectedType)) {
+                            isCorrect = false;
+                        }
+                    } else {
+                        if (selectedType !== correctType) {
+                            isCorrect = false;
+                        }
+                    }
+                } else {
+                    if (selectedType !== "") {
+                        isCorrect = false;
+                    }
+                }
+            });
+
+            // 显示结果
+            if (isCorrect) {
+                resultEl.textContent = "✅ 类型判断正确！参考规则：氧化性→氧化剂>氧化产物>还原产物>还原剂；还原性→还原剂>还原产物>氧化产物>氧化剂";
+                resultEl.className = "result-tip correct";
+                // 最后一题提示完成，否则切下一题
+                setTimeout(() => {
+                    if (currentQuestionIndex < totalQuestionCount - 1) {
+                        currentQuestionIndex++;
+                        initQuestion(currentQuestionIndex);
+                    } else {
+                        resultEl.textContent = "🎉 所有题目完成！可重新选择难度/数量继续练习";
+                        currentQuestionIndex = 0;
+                        initQuestion(currentQuestionIndex);
+                    }
+                }, 2000);
+            } else {
+                resultEl.textContent = "❌ 类型判断错误，请重新选择！";
+                resultEl.className = "result-tip error";
+            }
+        }
+
+        // 绑定验证按钮事件
+        verifyBtnEl.addEventListener('click', verifyAnswer);
+    </script>
+</body>
+</html>
